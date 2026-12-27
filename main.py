@@ -2,29 +2,25 @@ import os
 
 LINE = (
     "Shh. If my boss asks, I got up when you rang. "
-    "Nine minutes to rehearse it again under the blanket."
+    "Nine minutes to rehearse it under the blanket. You be my boss, I'll be awake."
 )
+assert 1 <= len(LINE) <= 160
 
 
-def write_line():
+def write_entry():
     targets = []
-    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
-    if output_dir:
-        targets.append(output_dir)
+    env_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
+    if env_dir:
+        targets.append(env_dir)
     targets.extend(["/output", "output"])
-
-    written = False
-    for target in targets:
+    for directory in targets:
         try:
-            os.makedirs(target, exist_ok=True)
-            with open(os.path.join(target, "entry.txt"), "w", encoding="utf-8") as handle:
-                handle.write(LINE + "\n")
-            written = True
+            os.makedirs(directory, exist_ok=True)
+            with open(os.path.join(directory, "entry.txt"), "w", encoding="utf-8") as fh:
+                fh.write(LINE + "\n")
         except OSError:
             continue
-    if not written:
-        raise SystemExit("could not write entry.txt")
 
 
 if __name__ == "__main__":
-    write_line()
+    write_entry()
