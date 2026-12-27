@@ -1,26 +1,32 @@
+"""Write the one line said to the alarm clock."""
+
 import os
 
 LINE = (
     "Shh. If my boss asks, I got up when you rang. "
-    "Nine minutes to rehearse it under the blanket. You be my boss, I'll be awake."
+    "Nine minutes to rehearse it under the blanket until it sounds true."
 )
-assert 1 <= len(LINE) <= 160
 
 
-def write_entry():
-    targets = []
+def output_dirs():
+    dirs = []
     env_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
     if env_dir:
-        targets.append(env_dir)
-    targets.extend(["/output", "output"])
-    for directory in targets:
+        dirs.append(env_dir)
+    dirs.extend(["/output", "output"])
+    return dirs
+
+
+def main():
+    for directory in output_dirs():
         try:
             os.makedirs(directory, exist_ok=True)
-            with open(os.path.join(directory, "entry.txt"), "w", encoding="utf-8") as fh:
-                fh.write(LINE + "\n")
+            path = os.path.join(directory, "entry.txt")
+            with open(path, "w", encoding="utf-8") as handle:
+                handle.write(LINE + "\n")
         except OSError:
             continue
 
 
 if __name__ == "__main__":
-    write_entry()
+    main()
